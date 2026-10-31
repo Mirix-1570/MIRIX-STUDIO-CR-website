@@ -9,7 +9,9 @@
     "source-map-js": "1.2.2",
     "browserslist": "^4.28.7",
     "body-parser": "1.20.9",
-    "re2js": "2.8.7"
+    "re2js": "2.8.7",
+    "@grpc/grpc-js": "1.13.6",
+    "qs": "6.16.2"
   },
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
