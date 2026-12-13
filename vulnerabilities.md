@@ -61,7 +61,14 @@ No hay límite de intentos ni captcha. Alguien puede llenar el buzón y disparar
 
 ## Dependencias
 
-El build usa React, Vite, Firebase y Motion. `package.json` fija `protobufjs` en 7.6.5 o superior y `proxy-addr` en 2.0.8. Esa segunda versión cierra el aviso de suplantación de IP que Express 4.22.2 arrastraba con la 2.0.7. Conviene revisar `npm audit` antes de cada deploy y actualizar solo con el sitio probado después.
+El build usa React, Vite, Firebase y Motion. `package.json` fija estas versiones transitivas:
+
+- `protobufjs` en 7.6.5 o superior.
+- `proxy-addr` en 2.0.8, que cierra el aviso de suplantación de IP que Express 4.22.2 arrastraba con la 2.0.7.
+- `websocket-driver` en 0.8.3. Firebase Realtime Database trae la 0.7.5 a través de `faye-websocket` 0.11.4 (`>=0.5.1`, así que 0.8.3 entra en el rango). Esa versión corrige el fallo de corrupción de mensajes y denegación de servicio en los protocolos draft75 y draft76.
+- `ws` en 8.23.2. `@google/genai` 2.9.0 pedía `^8.18.0` y el lockfile había quedado en 8.21.0. La 8.23.2 entra en ese rango y limita las respuestas automáticas a Ping, que antes podían llenar la memoria.
+
+Conviene revisar `npm audit` antes de cada deploy y actualizar solo con el sitio probado después.
 
 ## Qué revisar en cada deploy
 
